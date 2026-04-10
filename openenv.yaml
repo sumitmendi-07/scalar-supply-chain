@@ -1,0 +1,5 @@
+name: "Procurement-AI-Env"
+version: "1.0.0"
+description: "A supply chain simulation for testing autonomous procurement agents."
+entry_point: "env.main_env:SupplyChainEnv"
+tags: ["supply-chain", "optimization", "data-science"]
