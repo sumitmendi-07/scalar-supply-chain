@@ -22,7 +22,7 @@ class SupplyChainEnv:
     def step(self, action: Action):
         """Processes one 'day' of simulation (OpenEnv Requirement)."""
         self.current_step += 1
-        reward = 0.0
+        reward = 0.5
         self.last_status = "Waiting..."
 
         # 1. Handle the Agent's Action
@@ -40,7 +40,7 @@ class SupplyChainEnv:
                 self.last_status = f"Ordered {action.quantity} units."
             else:
                 self.last_status = "Order Failed: Insufficient Funds."
-                reward -= 1.0  # Penalty for invalid financial behavior
+                reward -= 0.4  # instead of -= 1.0
 
         # 2. Process Incoming Shipments
         arrived_qty = 0
@@ -61,13 +61,12 @@ class SupplyChainEnv:
 
         # 4. Calculate Rewards (Meaningful Reward Requirement)
         if self.inventory["Widget_A"] == 0:
-            reward -= 5.0  # Heavy penalty for running out of stock (Stockout)
+            reward -= 0.4  # penalty, but stays above 0.01
         elif 10 <= self.inventory["Widget_A"] <= 30:
-            reward += 1.0  # Bonus for maintaining "Healthy" stock levels
-
+            reward += 0.4  # bonus, but stays below
         # 5. Check if Done
         done = self.current_step >= self.max_steps
-
+        reward = max(0.01, min(0.99, reward))
         return self._get_observation(), reward, done, {}
 
     def _get_observation(self):
@@ -84,3 +83,8 @@ class SupplyChainEnv:
     def _get_current_price(self):
         """Simulates market price fluctuation."""
         return 15.0  # Keep it simple for now, can be randomized later
+
+       
+              
+          
+       
