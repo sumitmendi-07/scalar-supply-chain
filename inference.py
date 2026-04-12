@@ -1,9 +1,7 @@
 import subprocess
 import sys
 subprocess.run([sys.executable, "-m", "pip", "install", "requests", "openai"], capture_output=True)
-import requests
-import os
-import openai
+import requests, os, openai
 
 client = openai.OpenAI(
     base_url=os.environ["API_BASE_URL"],
@@ -17,7 +15,7 @@ def get_llm_action(obs):
     )
     return response.choices[0].message.content
 
-def run_task(task_name, action, steps=10):
+def run_task(task_name, action, steps=15):
     base_url = "http://localhost:7860"
     print(f"[START] task={task_name}", flush=True)
     reset_res = requests.post(f"{base_url}/reset")
@@ -33,5 +31,7 @@ if __name__ == "__main__":
         run_task("easy_restock", {"Vendor_Alpha": {"Widget_A": 50}})
         run_task("medium_efficiency", {"Vendor_Alpha": {"Widget_A": 20}})
         run_task("hard_resilience", {"Vendor_Alpha": {"Widget_A": 30}})
+        run_task("balance_management", {"Vendor_Alpha": {"Widget_A": 10}})
+        run_task("supply_consistency", {"Vendor_Alpha": {"Widget_A": 40}})
     except Exception as e:
         print(f"Inference failed: {e}", flush=True)
