@@ -3,3 +3,16 @@ version: "1.0.0"
 description: "A supply chain simulation for testing autonomous procurement agents."
 entry_point: "env.main_env:SupplyChainEnv"
 tags: ["supply-chain", "optimization", "data-science"]
+
+tasks:
+  - id: "easy_restock"
+    name: "Basic Inventory Recovery"
+    grader: "tasks.graders:grade_easy_restock"
+
+  - id: "medium_efficiency"
+    name: "Budget Optimization"
+    grader: "tasks.graders:grade_medium_efficiency"
+
+  - id: "hard_resilience"
+    name: "Demand Spike Resilience"
+    grader: "tasks.graders:grade_hard_resilience"
