@@ -16,3 +16,11 @@ tasks:
   - id: "hard_resilience"
     name: "Demand Spike Resilience"
     grader: "tasks.graders:grade_hard_resilience"
+
+  - id: "balance_management"
+    name: "Balance Management"
+    grader: "tasks.graders:grade_balance_management"
+
+  - id: "supply_consistency"
+    name: "Supply Consistency"
+    grader: "tasks.graders:grade_supply_consistency"
