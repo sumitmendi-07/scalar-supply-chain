@@ -15,7 +15,7 @@ dependencies = [
 ]
 
 [project.scripts]
-server = "main:app"
+openenv-server = "main:main"
 
 [tool.setuptools.packages.find]
 where = ["."]
