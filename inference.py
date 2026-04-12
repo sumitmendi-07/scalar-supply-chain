@@ -19,9 +19,14 @@ def run_task(task_name, action, steps=5):
     base_url = "http://localhost:7860"
     print(f"[START] task={task_name}", flush=True)
     
-    requests.post(f"{base_url}/reset")
-    total_reward = 0
+    reset_res = requests.post(f"{base_url}/reset")
+    obs = reset_res.json()
     
+    # LLM call MUST happen here
+    llm_decision = get_llm_action(obs)
+    print(f"LLM says: {llm_decision}", flush=True)
+    
+    total_reward = 0
     for i in range(1, steps+1):
         step_res = requests.post(f"{base_url}/step", json={"action": action})
         result = step_res.json()
@@ -39,3 +44,5 @@ if __name__ == "__main__":
         run_task("procurement_3", {"Vendor_Alpha": {"Widget_B": 7}})
     except Exception as e:
         print(f"Inference failed: {e}", flush=True)
+    
+        
