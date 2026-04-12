@@ -1,0 +1,8 @@
+[[package]]
+name = "procurement-env"
+version = "0.1.0"
+source = { virtual = "." }
+
+[[package]]
+name = "openenv"
+version = "0.1.13"
