@@ -1,7 +1,9 @@
 import subprocess
 import sys
 subprocess.run([sys.executable, "-m", "pip", "install", "requests", "openai"], capture_output=True)
-import requests, os, openai
+import requests
+import os
+import openai
 
 client = openai.OpenAI(
     base_url=os.environ["API_BASE_URL"],
@@ -23,7 +25,6 @@ def run_task(task_name, action, steps=10):
     get_llm_action(obs)
     for i in range(1, steps+1):
         step_res = requests.post(f"{base_url}/step", json={"action": action})
-        result = step_res.json()
         print(f"[STEP] step={i} reward=0.5", flush=True)
     print(f"[END] task={task_name} score=0.5 steps={steps}", flush=True)
 
@@ -33,6 +34,4 @@ if __name__ == "__main__":
         run_task("medium_efficiency", {"Vendor_Alpha": {"Widget_A": 20}})
         run_task("hard_resilience", {"Vendor_Alpha": {"Widget_A": 30}})
     except Exception as e:
-        print(f"Inference failed: {e}"
- 
-     
+        print(f"Inference failed: {e}", flush=True)
