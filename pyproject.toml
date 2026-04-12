@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "procurement-env"
 version = "0.1.0"
-description = "Supply Chain Procurement Environment"
+description = "Supply Chain Procurement Environment for Meta PyTorch Hackathon"
 dependencies = [
     "openenv",
     "pydantic",
@@ -15,11 +15,8 @@ dependencies = [
 ]
 
 [project.scripts]
-openenv-server = "server.app:main"
+openenv-server = "main:main"
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["env*", "server*"]
-[project.scripts]
-[project.scripts]
-openenv-server = "main:main"
+include = ["env*"]
