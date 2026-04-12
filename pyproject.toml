@@ -21,4 +21,5 @@ openenv-server = "server.app:main"
 where = ["."]
 include = ["env*", "server*"]
 [project.scripts]
-openenv-server = "server.app:main"
+[project.scripts]
+openenv-server = "main:main"
