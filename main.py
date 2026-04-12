@@ -1,4 +1,4 @@
-import uvicorn
+
 from fastapi import FastAPI
 from env.main_env import SupplyChainEnv
 
@@ -17,6 +17,7 @@ async def step(action: dict):
     return {"observation": res[0], "reward": res[1], "done": res[2], "info": res[3]}
 
 def main():
+    import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=7860)
 
 if __name__ == "__main__":
