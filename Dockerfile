@@ -4,4 +4,4 @@ COPY . .
 RUN pip install --no-cache-dir openenv pydantic pandas uvicorn fastapi
 ENV PYTHONPATH=/app
 
-CMD ["python", "main.py"]
+CMD ["openenv-server"]
